@@ -1,0 +1,4 @@
+package com.repairbook.common.error;
+
+public record FieldErrorDetail(String field, String message) {
+}
