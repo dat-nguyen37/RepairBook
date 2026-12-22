@@ -83,6 +83,7 @@ cd backend
 Kiểm tra backend đã sẵn sàng:
 - Health check: `http://localhost:8080/actuator/health` (trả `{"status":"UP"}`)
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Tài khoản chủ cửa hàng mặc định (môi trường `dev`, cấu hình qua `SEED_OWNER_USERNAME` / `SEED_OWNER_PASSWORD`): `owner` / `Owner@123456`
 
 *(Nếu bạn đổi `POSTGRES_PASSWORD` trong `.env` khác giá trị mặc định `repairbook`, nhớ nạp biến môi trường `DB_PASSWORD` tương ứng trước khi chạy backend.)*
 

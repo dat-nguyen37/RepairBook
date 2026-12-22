@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Outlet, Link as RouterLink, useLocation } from 'react-router-dom';
+import { Outlet, Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Alert,
   AppBar,
   Box,
+  Button,
   Chip,
   Divider,
   Drawer,
@@ -11,10 +13,15 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Snackbar,
+  Stack,
   SvgIcon,
   Toolbar,
   Typography,
 } from '@mui/material';
+import { useAuth } from '../auth/AuthContext';
+import { type Role } from '../../features/auth/api';
+import { ChangePasswordDialog } from '../../features/auth/components/ChangePasswordDialog';
 
 function BuildIcon() {
   return (
@@ -32,6 +39,14 @@ function DashboardIcon({ active }: { active: boolean }) {
   );
 }
 
+function PeopleIcon({ active }: { active: boolean }) {
+  return (
+    <SvgIcon color={active ? 'primary' : 'inherit'} fontSize="small">
+      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+    </SvgIcon>
+  );
+}
+
 function MenuIcon() {
   return (
     <SvgIcon>
@@ -42,18 +57,39 @@ function MenuIcon() {
 
 const DRAWER_WIDTH = 248;
 
+const ROLE_LABEL: Record<Role, string> = {
+  OWNER: 'Chủ cửa hàng',
+  MANAGER: 'Quản lý',
+  EMPLOYEE: 'Nhân viên',
+};
+
 interface NavItem {
   label: string;
   to: string;
+  roles: Role[];
+  icon: 'dashboard' | 'people';
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Tổng quan', to: '/' },
+  { label: 'Tổng quan', to: '/', roles: ['OWNER', 'MANAGER', 'EMPLOYEE'], icon: 'dashboard' },
+  { label: 'Nhân viên', to: '/employees', roles: ['OWNER', 'MANAGER'], icon: 'people' },
+  { label: 'Hồ sơ của tôi', to: '/employees/me', roles: ['EMPLOYEE'], icon: 'people' },
 ];
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [changePwOpen, setChangePwOpen] = useState(false);
+  const [pwSuccess, setPwSuccess] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+
+  const visibleNav = NAV_ITEMS.filter((item) => !user || item.roles.includes(user.role));
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/login', { replace: true });
+  };
 
   const drawerContent = (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
@@ -70,8 +106,11 @@ export function AppLayout() {
       </Toolbar>
       <Divider />
       <List sx={{ px: 1, py: 1.5, flexGrow: 1 }}>
-        {NAV_ITEMS.map((item) => {
-          const selected = location.pathname === item.to;
+        {visibleNav.map((item) => {
+          const selected =
+            item.to === '/'
+              ? location.pathname === '/'
+              : location.pathname.startsWith(item.to);
           return (
             <ListItemButton
               key={item.to}
@@ -82,7 +121,11 @@ export function AppLayout() {
               sx={{ borderRadius: 1.5, mb: 0.5 }}
             >
               <ListItemIcon sx={{ minWidth: 38 }}>
-                <DashboardIcon active={selected} />
+                {item.icon === 'dashboard' ? (
+                  <DashboardIcon active={selected} />
+                ) : (
+                  <PeopleIcon active={selected} />
+                )}
               </ListItemIcon>
               <ListItemText primary={item.label} />
             </ListItemButton>
@@ -92,7 +135,7 @@ export function AppLayout() {
       <Divider />
       <Box sx={{ p: 2 }}>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-          Lát cắt 0 – Khung dự án
+          Lát cắt 1 – Tài khoản & Nhân viên
         </Typography>
       </Box>
     </Box>
@@ -125,7 +168,22 @@ export function AppLayout() {
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
             RepairBook
           </Typography>
-          <Chip label="Phiên bản khung 0.1" size="small" color="primary" variant="outlined" />
+          {user && (
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+              <Chip
+                label={`${user.username} (${ROLE_LABEL[user.role]})`}
+                size="small"
+                color="primary"
+                variant="outlined"
+              />
+              <Button size="small" onClick={() => setChangePwOpen(true)}>
+                Đổi mật khẩu
+              </Button>
+              <Button size="small" color="inherit" onClick={handleLogout}>
+                Đăng xuất
+              </Button>
+            </Stack>
+          )}
         </Toolbar>
       </AppBar>
 
@@ -165,6 +223,22 @@ export function AppLayout() {
         <Toolbar />
         <Outlet />
       </Box>
+
+      <ChangePasswordDialog
+        open={changePwOpen}
+        onClose={() => setChangePwOpen(false)}
+        onSuccess={() => setPwSuccess(true)}
+      />
+
+      <Snackbar
+        open={pwSuccess}
+        autoHideDuration={4000}
+        onClose={() => setPwSuccess(false)}
+      >
+        <Alert severity="success" onClose={() => setPwSuccess(false)}>
+          Đổi mật khẩu thành công.
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
