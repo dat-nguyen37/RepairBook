@@ -95,6 +95,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/attendance/**").hasAnyRole("OWNER", "MANAGER")
                         .requestMatchers(HttpMethod.GET, "/api/v1/overtime").authenticated()
                         .requestMatchers("/api/v1/overtime/**").hasAnyRole("OWNER", "MANAGER")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/expense-claims/*/approve", "/api/v1/expense-claims/*/reject").hasAnyRole("OWNER", "MANAGER")
+                        .requestMatchers("/api/v1/expense-claims/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)

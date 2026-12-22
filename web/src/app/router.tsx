@@ -8,6 +8,7 @@ import { CustomerDetailPage } from '../features/customer/pages/CustomerDetailPag
 import { CustomerListPage } from '../features/customer/pages/CustomerListPage';
 import { AttendanceManagementPage } from '../features/attendance/pages/AttendanceManagementPage';
 import { MyAttendancePage } from '../features/attendance/pages/MyAttendancePage';
+import { ExpenseListPage } from '../features/expense/pages/ExpenseListPage';
 import { EmployeeDetailPage } from '../features/employee/pages/EmployeeDetailPage';
 import { EmployeeListPage } from '../features/employee/pages/EmployeeListPage';
 import { TicketDetailPage } from '../features/ticket/pages/TicketDetailPage';
@@ -65,6 +66,10 @@ export const router = createBrowserRouter([
             <AttendanceManagementPage />
           </ProtectedRoute>
         ),
+      },
+      {
+        path: 'expenses',
+        element: <ExpenseListPage />,
       },
       {
         path: 'employees',

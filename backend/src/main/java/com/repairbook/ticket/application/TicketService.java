@@ -90,6 +90,11 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
+    public boolean existsById(Long id) {
+        return id != null && ticketRepository.existsById(id);
+    }
+
+    @Transactional(readOnly = true)
     public PageResponse<TicketSummaryView> list(
             TicketStatus status,
             Long technicianId,

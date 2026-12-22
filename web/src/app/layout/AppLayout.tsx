@@ -67,7 +67,15 @@ interface NavItem {
   label: string;
   to: string;
   roles: Role[];
-  icon: 'dashboard' | 'people' | 'ticket' | 'clock';
+  icon: 'dashboard' | 'people' | 'ticket' | 'clock' | 'receipt';
+}
+
+function ReceiptIcon({ active }: { active: boolean }) {
+  return (
+    <SvgIcon color={active ? 'primary' : 'inherit'} fontSize="small">
+      <path d="M18 17H6v-2h12v2zm0-4H6v-2h12v2zm0-4H6V7h12v2zM3 22l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2l-1.5 1.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2 10.5 3.5 9 2 7.5 3.5 6 2 4.5 3.5 3 2v20z" />
+    </SvgIcon>
+  );
 }
 
 function ClockIcon({ active }: { active: boolean }) {
@@ -84,6 +92,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Phiếu của tôi', to: '/tickets', roles: ['EMPLOYEE'], icon: 'ticket' },
   { label: 'Chấm công', to: '/attendance', roles: ['OWNER', 'MANAGER'], icon: 'clock' },
   { label: 'Chấm công của tôi', to: '/attendance/me', roles: ['EMPLOYEE'], icon: 'clock' },
+  { label: 'Hoàn ứng chi tiêu', to: '/expenses', roles: ['OWNER', 'MANAGER', 'EMPLOYEE'], icon: 'receipt' },
   { label: 'Khách hàng', to: '/customers', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Nhân viên', to: '/employees', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Hồ sơ của tôi', to: '/employees/me', roles: ['EMPLOYEE'], icon: 'people' },
@@ -140,6 +149,8 @@ export function AppLayout() {
                   <BuildIcon />
                 ) : item.icon === 'clock' ? (
                   <ClockIcon active={selected} />
+                ) : item.icon === 'receipt' ? (
+                  <ReceiptIcon active={selected} />
                 ) : (
                   <PeopleIcon active={selected} />
                 )}
@@ -152,7 +163,7 @@ export function AppLayout() {
       <Divider />
       <Box sx={{ p: 2 }}>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-          Lát cắt 3 – Chấm công &amp; Giờ làm thêm
+          Lát cắt 4 – Hoàn ứng chi tiêu có ảnh hóa đơn
         </Typography>
       </Box>
     </Box>

@@ -28,10 +28,11 @@ export const employeeKeys = {
   account: (id: number) => ['employees', 'account', id] as const,
 };
 
-export function useEmployees(params: EmployeeListParams) {
+export function useEmployees(params: EmployeeListParams, enabled = true) {
   return useQuery({
     queryKey: employeeKeys.list(params),
     queryFn: () => listEmployeesApi(params),
+    enabled,
   });
 }
 

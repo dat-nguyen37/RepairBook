@@ -18,6 +18,10 @@ web/dist/
 web/coverage/
 web/.vite/
 
+# Local uploaded files
+data/
+backend/data/
+
 # IDE & OS
 .idea/
 *.iml
