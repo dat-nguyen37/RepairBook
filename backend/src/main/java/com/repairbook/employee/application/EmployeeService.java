@@ -108,6 +108,16 @@ public class EmployeeService {
         return employeeRepository.existsById(id);
     }
 
+    @Transactional(readOnly = true)
+    public Map<Long, String> findNamesByIds(java.util.Collection<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return Map.of();
+        }
+        Map<Long, String> result = new LinkedHashMap<>();
+        employeeRepository.findAllById(ids).forEach(e -> result.put(e.getId(), e.getFullName()));
+        return result;
+    }
+
     @Transactional
     public Employee create(
             String code,

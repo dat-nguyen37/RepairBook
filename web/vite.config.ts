@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       globals: true,
+      pool: 'threads',
       include: ['src/**/*.test.{ts,tsx}'],
     },
   };

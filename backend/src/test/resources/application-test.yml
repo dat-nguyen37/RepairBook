@@ -1,6 +1,9 @@
 spring:
   jpa:
     show-sql: false
+    properties:
+      hibernate:
+        generate_statistics: true
 
 management:
   endpoint:

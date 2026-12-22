@@ -67,11 +67,14 @@ interface NavItem {
   label: string;
   to: string;
   roles: Role[];
-  icon: 'dashboard' | 'people';
+  icon: 'dashboard' | 'people' | 'ticket';
 }
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Tổng quan', to: '/', roles: ['OWNER', 'MANAGER', 'EMPLOYEE'], icon: 'dashboard' },
+  { label: 'Phiếu sửa chữa', to: '/tickets', roles: ['OWNER', 'MANAGER'], icon: 'ticket' },
+  { label: 'Phiếu của tôi', to: '/tickets', roles: ['EMPLOYEE'], icon: 'ticket' },
+  { label: 'Khách hàng', to: '/customers', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Nhân viên', to: '/employees', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Hồ sơ của tôi', to: '/employees/me', roles: ['EMPLOYEE'], icon: 'people' },
 ];
@@ -123,6 +126,8 @@ export function AppLayout() {
               <ListItemIcon sx={{ minWidth: 38 }}>
                 {item.icon === 'dashboard' ? (
                   <DashboardIcon active={selected} />
+                ) : item.icon === 'ticket' ? (
+                  <BuildIcon />
                 ) : (
                   <PeopleIcon active={selected} />
                 )}
@@ -135,7 +140,7 @@ export function AppLayout() {
       <Divider />
       <Box sx={{ p: 2 }}>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-          Lát cắt 1 – Tài khoản & Nhân viên
+          Lát cắt 2 – Khách hàng & Phiếu sửa chữa
         </Typography>
       </Box>
     </Box>
