@@ -6,6 +6,8 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { LoginPage } from '../features/auth/pages/LoginPage';
 import { CustomerDetailPage } from '../features/customer/pages/CustomerDetailPage';
 import { CustomerListPage } from '../features/customer/pages/CustomerListPage';
+import { AttendanceManagementPage } from '../features/attendance/pages/AttendanceManagementPage';
+import { MyAttendancePage } from '../features/attendance/pages/MyAttendancePage';
 import { EmployeeDetailPage } from '../features/employee/pages/EmployeeDetailPage';
 import { EmployeeListPage } from '../features/employee/pages/EmployeeListPage';
 import { TicketDetailPage } from '../features/ticket/pages/TicketDetailPage';
@@ -51,6 +53,18 @@ export const router = createBrowserRouter([
       {
         path: 'tickets/:id',
         element: <TicketDetailPage />,
+      },
+      {
+        path: 'attendance/me',
+        element: <MyAttendancePage />,
+      },
+      {
+        path: 'attendance',
+        element: (
+          <ProtectedRoute allowedRoles={['OWNER', 'MANAGER']}>
+            <AttendanceManagementPage />
+          </ProtectedRoute>
+        ),
       },
       {
         path: 'employees',

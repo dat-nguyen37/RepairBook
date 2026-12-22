@@ -67,13 +67,23 @@ interface NavItem {
   label: string;
   to: string;
   roles: Role[];
-  icon: 'dashboard' | 'people' | 'ticket';
+  icon: 'dashboard' | 'people' | 'ticket' | 'clock';
+}
+
+function ClockIcon({ active }: { active: boolean }) {
+  return (
+    <SvgIcon color={active ? 'primary' : 'inherit'} fontSize="small">
+      <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+    </SvgIcon>
+  );
 }
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Tổng quan', to: '/', roles: ['OWNER', 'MANAGER', 'EMPLOYEE'], icon: 'dashboard' },
   { label: 'Phiếu sửa chữa', to: '/tickets', roles: ['OWNER', 'MANAGER'], icon: 'ticket' },
   { label: 'Phiếu của tôi', to: '/tickets', roles: ['EMPLOYEE'], icon: 'ticket' },
+  { label: 'Chấm công', to: '/attendance', roles: ['OWNER', 'MANAGER'], icon: 'clock' },
+  { label: 'Chấm công của tôi', to: '/attendance/me', roles: ['EMPLOYEE'], icon: 'clock' },
   { label: 'Khách hàng', to: '/customers', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Nhân viên', to: '/employees', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Hồ sơ của tôi', to: '/employees/me', roles: ['EMPLOYEE'], icon: 'people' },
@@ -128,6 +138,8 @@ export function AppLayout() {
                   <DashboardIcon active={selected} />
                 ) : item.icon === 'ticket' ? (
                   <BuildIcon />
+                ) : item.icon === 'clock' ? (
+                  <ClockIcon active={selected} />
                 ) : (
                   <PeopleIcon active={selected} />
                 )}
@@ -140,7 +152,7 @@ export function AppLayout() {
       <Divider />
       <Box sx={{ p: 2 }}>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-          Lát cắt 2 – Khách hàng & Phiếu sửa chữa
+          Lát cắt 3 – Chấm công &amp; Giờ làm thêm
         </Typography>
       </Box>
     </Box>
