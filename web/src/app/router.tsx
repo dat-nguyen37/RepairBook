@@ -9,6 +9,9 @@ import { CustomerListPage } from '../features/customer/pages/CustomerListPage';
 import { AttendanceManagementPage } from '../features/attendance/pages/AttendanceManagementPage';
 import { MyAttendancePage } from '../features/attendance/pages/MyAttendancePage';
 import { ExpenseListPage } from '../features/expense/pages/ExpenseListPage';
+import { MyPayslipsPage } from '../features/payroll/pages/MyPayslipsPage';
+import { PayrollPeriodDetailPage } from '../features/payroll/pages/PayrollPeriodDetailPage';
+import { PayrollPeriodsPage } from '../features/payroll/pages/PayrollPeriodsPage';
 import { EmployeeDetailPage } from '../features/employee/pages/EmployeeDetailPage';
 import { EmployeeListPage } from '../features/employee/pages/EmployeeListPage';
 import { TicketDetailPage } from '../features/ticket/pages/TicketDetailPage';
@@ -70,6 +73,26 @@ export const router = createBrowserRouter([
       {
         path: 'expenses',
         element: <ExpenseListPage />,
+      },
+      {
+        path: 'payroll/me',
+        element: <MyPayslipsPage />,
+      },
+      {
+        path: 'payroll',
+        element: (
+          <ProtectedRoute allowedRoles={['OWNER', 'MANAGER']}>
+            <PayrollPeriodsPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: 'payroll/:id',
+        element: (
+          <ProtectedRoute allowedRoles={['OWNER', 'MANAGER']}>
+            <PayrollPeriodDetailPage />
+          </ProtectedRoute>
+        ),
       },
       {
         path: 'employees',

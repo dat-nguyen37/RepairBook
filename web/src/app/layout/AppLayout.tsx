@@ -67,7 +67,15 @@ interface NavItem {
   label: string;
   to: string;
   roles: Role[];
-  icon: 'dashboard' | 'people' | 'ticket' | 'clock' | 'receipt';
+  icon: 'dashboard' | 'people' | 'ticket' | 'clock' | 'receipt' | 'wallet';
+}
+
+function WalletIcon({ active }: { active: boolean }) {
+  return (
+    <SvgIcon color={active ? 'primary' : 'inherit'} fontSize="small">
+      <path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" />
+    </SvgIcon>
+  );
 }
 
 function ReceiptIcon({ active }: { active: boolean }) {
@@ -93,6 +101,8 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Chấm công', to: '/attendance', roles: ['OWNER', 'MANAGER'], icon: 'clock' },
   { label: 'Chấm công của tôi', to: '/attendance/me', roles: ['EMPLOYEE'], icon: 'clock' },
   { label: 'Hoàn ứng chi tiêu', to: '/expenses', roles: ['OWNER', 'MANAGER', 'EMPLOYEE'], icon: 'receipt' },
+  { label: 'Bảng lương', to: '/payroll', roles: ['OWNER', 'MANAGER'], icon: 'wallet' },
+  { label: 'Phiếu lương của tôi', to: '/payroll/me', roles: ['EMPLOYEE'], icon: 'wallet' },
   { label: 'Khách hàng', to: '/customers', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Nhân viên', to: '/employees', roles: ['OWNER', 'MANAGER'], icon: 'people' },
   { label: 'Hồ sơ của tôi', to: '/employees/me', roles: ['EMPLOYEE'], icon: 'people' },
@@ -151,6 +161,8 @@ export function AppLayout() {
                   <ClockIcon active={selected} />
                 ) : item.icon === 'receipt' ? (
                   <ReceiptIcon active={selected} />
+                ) : item.icon === 'wallet' ? (
+                  <WalletIcon active={selected} />
                 ) : (
                   <PeopleIcon active={selected} />
                 )}
@@ -163,7 +175,7 @@ export function AppLayout() {
       <Divider />
       <Box sx={{ p: 2 }}>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-          Lát cắt 4 – Hoàn ứng chi tiêu có ảnh hóa đơn
+          Lát cắt 5 – Bảng lương &amp; Phiếu lương
         </Typography>
       </Box>
     </Box>
